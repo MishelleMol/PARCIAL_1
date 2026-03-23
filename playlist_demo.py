@@ -135,6 +135,7 @@ def show_menu():
 
 def main():
     playlist = Playlist()
+
     songs_data = build_song_data()
     load_playlist(playlist, songs_data)
 
@@ -162,5 +163,7 @@ def main():
             break
         else:
             print("Invalid option")
+
+
 if __name__ == "__main__":
     main()

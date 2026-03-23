@@ -1,7 +1,7 @@
 
 
 class Node:
-    def __init__(self, data: any):
+    def __init__(self, data: dict):
         self.data = data
         self.next = None
         self.prev = None
@@ -22,20 +22,22 @@ class DoublyLinkedList:
             nodes.append(str(node.data))
 
         nodes.append("NIL")
-        return "\n" + "<-->".join(nodes)
+        return "\n" + " <--> ".join(nodes)
 
     def __iter__(self):
-        node = self.start
+        current = self.start
 
-        while node is not None:
-            yield node
-            node = node.next
+        while current is not None:
+            yield current
+            current = current.next
 
     def __len__(self):
-        length = 0
+        counter = 0
+
         for _ in self:
-            length += 1
-        return length
+            counter += 1
+
+        return counter
 
     def traverse(self):
         for node in self:
@@ -52,7 +54,7 @@ class DoublyLinkedList:
         self.start = element
 
     def insert_at_end(self, element: Node):
-        if self.end is None:
+        if self.start is None:
             self.start = element
             self.end = element
             return
